@@ -1,0 +1,53 @@
+column_name,description_en,unit,required,example,validation_rule_en
+region_code,"“Region code”: region code if present in another file; Djemi's file has no region column, so all wells are a single group by default",—,Optional (not expected in Djemi's file),,Fixed text that does not change if present; blank means no region and all wells are a single group
+region_name_ar,“Region”: region name if present; Djemi's file has no region column,—,Optional (not expected in Djemi's file),,Non-empty text when stating a new region; blank always acceptable
+well_code,“Well code”: the well's fixed code to which all its repeated samples are linked,—,"Required in the template; if the column is absent in a file with sample names, derived from the sample name",EX-WELL-001,Fixed text; samples from the same well always carry the same code
+well_name_ar,“Well name”: the well's name,—,Optional,Example well,Free text
+latitude_wgs84,"“Latitude”: decimal degrees or DMS such as 36°45'30""N (converted to decimal and the original text stored)",degrees or DMS,Optional (together with longitude),"36°45'30""N",Within ±90; minutes and seconds <60; direction N/S or a sign; ambiguous rejected
+longitude_wgs84,"“Longitude”: decimal degrees or DMS such as 3°10'15""E (converted to decimal and the original text stored)",degrees or DMS,Optional (together with latitude),"3°10'15""E",Within ±180; minutes and seconds <60; direction E/W/O or a sign; ambiguous rejected
+coordinate_x,“Coordinate X”: the well's projected X coordinate as given in the file,per the projection system,Optional (together with Y),,"Number; stored as is, not treated as longitude, and no map is drawn with it without knowing the projection system"
+coordinate_y,“Coordinate Y”: the well's projected Y coordinate as given in the file,per the projection system,Optional (together with X),,Number; stored as is and not treated as latitude
+coordinate_system,"“Coordinate system”: the coordinate/projection system as given in text (UTM, Lambert, EPSG, ...)",—,Optional,,Free text; no system is assumed without it being stated
+coordinate_accuracy_m,“Coordinate accuracy (m)”: approximate coordinate accuracy,m,Optional,10,Number ≥ 0
+soil_permeability,"“Soil permeability”: the well's soil permeability for PS classification: low, medium, or high",—,Optional (default low),low,Only one of the three values
+sample_code,"“Sample code”: the sample's fixed, unique code",—,"Required in the template; if absent, derived from the sample name",EXAMPLE-001,"Unique; in one-season-per-sheet mode it is derived compositely from the sample name and season/year, so the name may repeat across seasons"
+sample_name,“Sample name”: sample name as in the file row,—,Optional,Example sample,Free text; the sample and well codes are derived from it if absent
+sampled_at,“Sampling date”: sampling date (and time if known) in ISO 8601 format,—,Optional if absent from the file (the season then remains undetermined),2026-07-15,Valid date; the season is derived from it by default
+season_override,"“Season”: summer or winter (in Djemi's file each season is on an Excel sheet, so it is derived from the sheet name, e.g. Summer 2026/Été 2026)",—,Optional (together with season year),,One of the two values; blank means derivation from the date or sheet name
+season_year_override,“Season year”: the season's start year for a manual override,year,Optional (together with season),,Integer; winter 2026 means November 2026–April 2027
+analyzed_at,“Analysis date”: laboratory analysis date in ISO 8601 format,—,Optional,2026-07-20,"Valid date, usually not before the sampling date"
+laboratory_code,“Lab code”: the laboratory's fixed code,—,Optional,EX-LAB,Creates a new laboratory if it does not exist
+laboratory_name,“Laboratory”: the laboratory's name,—,Required when creating a new laboratory,Example laboratory,Non-empty text when creating the laboratory
+lab_report_no,“Lab report”: laboratory report number,—,Optional,REP-2026-001,Used with the well and date to detect duplication
+source_type,"“Source type”: lab_report, field_measurement, import, manual_entry, or reference",—,Optional (default lab_report),lab_report,Only one of the five values
+source_reference,“Source reference”: reference of the original source: the report file name or its reference,—,Optional,example-report.pdf,Free text preserving traceability to the original
+ca_value,"“Calcium (mg/L)”: calcium Ca²⁺ value as in the report; blank = not measured, 0 = measured and zero, <number = below the detection limit",per the unit column,Optional,40.08,Number ≥ 0 or <number; negative rejected
+ca_unit,“Ca unit”: original unit of the calcium Ca²⁺ value: mg/L or meq/L,—,Required when a value is present,mg/L,mg/L or meq/L only
+mg_value,"“Magnesium (mg/L)”: magnesium Mg²⁺ value as in the report; blank = not measured, 0 = measured and zero, <number = below the detection limit",per the unit column,Optional,12.15,Number ≥ 0 or <number; negative rejected
+mg_unit,“Mg unit”: original unit of the magnesium Mg²⁺ value: mg/L or meq/L,—,Required when a value is present,mg/L,mg/L or meq/L only
+na_value,"“Sodium (mg/L)”: sodium Na⁺ value as in the report; blank = not measured, 0 = measured and zero, <number = below the detection limit",per the unit column,Optional,45.98,Number ≥ 0 or <number; negative rejected
+na_unit,“Na unit”: original unit of the sodium Na⁺ value: mg/L or meq/L,—,Required when a value is present,mg/L,mg/L or meq/L only
+k_value,"“Potassium (mg/L)”: potassium K⁺ value as in the report; blank = not measured, 0 = measured and zero, <number = below the detection limit",per the unit column,Optional,3.91,Number ≥ 0 or <number; negative rejected
+k_unit,“K unit”: original unit of the potassium K⁺ value: mg/L or meq/L,—,Required when a value is present,mg/L,mg/L or meq/L only
+co3_value,"“Carbonate (mg/L)”: carbonate CO₃²⁻ value from the major elements, separate from HCO3, as given; blank = not measured, not zero, 0 = measured and zero, <number = below the detection limit",mg/L by default,Optional,0,Number ≥ 0 or <number; negative rejected
+co3_unit,“CO3 unit”: original unit of the carbonate CO₃²⁻ value: mg/L or meq/L,—,Required when a value is present,mg/L,mg/L or meq/L only
+hco3_value,"“Bicarbonate (mg/L)”: bicarbonate HCO₃⁻ value from the major elements, separate from CO3, as given; blank = not measured, not zero, 0 = measured and zero, <number = below the detection limit",mg/L by default,Optional,122.04,Number ≥ 0 or <number; negative rejected
+hco3_unit,“HCO3 unit”: original unit of the bicarbonate HCO₃⁻ value: mg/L or meq/L,—,Required when a value is present,mg/L,mg/L or meq/L only
+cl_value,"“Chloride (mg/L)”: chloride Cl⁻ value as in the report; blank = not measured, 0 = measured and zero, <number = below the detection limit",per the unit column,Optional,70.90,Number ≥ 0 or <number; negative rejected
+cl_unit,“Cl unit”: original unit of the chloride Cl⁻ value: mg/L or meq/L,—,Required when a value is present,mg/L,mg/L or meq/L only
+so4_value,"“Sulfate (mg/L)”: sulfate SO₄²⁻ value as in the report; blank = not measured, 0 = measured and zero, <number = below the detection limit",per the unit column,Optional,52.83,Number ≥ 0 or <number; negative rejected
+so4_unit,“SO4 unit”: original unit of the sulfate SO₄²⁻ value: mg/L or meq/L,—,Required when a value is present,mg/L,mg/L or meq/L only
+ec_value,“Electrical conductivity (µS/cm)”: electrical conductivity EC at 25°C as given; in Djemi's file in microsiemens per centimetre µS/cm; blank = not measured,µS/cm in Djemi's file (per the unit column),Optional,800,Number ≥ 0; negative rejected
+ec_unit,“EC unit”: original EC unit; the confirmed one in Djemi's file is µS/cm,—,Optional (confirmed default µS/cm),µS/cm,"µS/cm, dS/m, or mS/cm; converted to dS/m"
+tds_value,“Total dissolved solids”: measured total dissolved solids TDS value; blank = not measured (it may be estimated from EC in the result and flagged as an estimate),mg/L,Optional,,Number ≥ 0
+tds_unit,“TDS unit”: original TDS unit,—,Required when a value is present,,mg/L only
+boron_value,"“Boron”: boron value if measured in another file; boron is not measured in Djemi's file, so its indicator shows “unavailable — not measured” and it is not treated as zero",mg/L,Optional (not expected in Djemi's file),,Number ≥ 0
+boron_unit,“Boron unit”: original boron unit,—,Optional (only when a value is present),,mg/L only
+piezometric_value,"“Depth to water (m)”: depth to water from the ground surface in the well (piezometer); a descriptive measurement that does not enter the suitability indicators, and greater depth means a lower water level",metres by default,Optional,12.5,Number ≥ 0 in metres by default; blank = not measured
+piezometric_unit,“Piezometric unit”: original unit of the piezometric water depth,—,Optional (default m when absent),m,"m, cm, or mm, converted to m; anything else is stored as given without conversion"
+piezometric_reference,“Piezometric reference”: piezometer measurement reference,—,Optional (confirmed default: depth to water from ground surface),Depth to water from ground surface,Free text; if another reference is explicitly given it is stored as is and overrides the default
+ph_value,“pH”: acidity pH; a descriptive measurement that does not enter the 14 suitability indicators,unitless,Optional,7.4,"Between 0 and 14; outside the usual irrigation-water range 6.5–8.4 (FAO, descriptive) a warning, not a rejection"
+ph_unit,“pH unit”: pH unit if stated,—,Optional,,Blank or —; pH is unitless
+dissolved_oxygen_value,“Dissolved oxygen (mg/L)”: dissolved oxygen in mg/L in Djemi's file; a descriptive measurement that does not enter the 14 suitability indicators,mg/L in Djemi's file (per the unit column),Optional,6.8,Number ≥ 0 or <number; blank = not measured
+dissolved_oxygen_unit,“Dissolved oxygen unit”: original dissolved-oxygen unit; the confirmed one in Djemi's file is mg/L,—,Optional (confirmed default mg/L),mg/L,"mg/L, g/m3, or µg/L; converted to mg/L"
+notes_ar,“Notes”: free notes about the sample or the import,—,Optional,Illustrative example only — not real data,Free text

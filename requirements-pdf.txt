@@ -1,0 +1,5 @@
+# Optional: PDF report export (recommended converter).
+# Also needs system libraries (Pango/Cairo/HarfBuzz/fontconfig) and an
+# Arabic font such as fonts-noto-core on Debian/Ubuntu.
+# Without it, the platform still runs and offers print-from-browser.
+weasyprint>=60

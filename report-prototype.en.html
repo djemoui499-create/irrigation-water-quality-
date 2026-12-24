@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype report — irrigation water quality assessment</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#f6f7f5;color:#1a1a1a;line-height:1.7}
+main{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin-bottom:4px} h2{font-size:20px;margin-top:36px}
+h3{font-size:17px;margin-bottom:6px}
+.disclaimer{background:#fff7e0;border:1px solid #e3c878;border-radius:8px;padding:12px 16px}
+.chart{background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px;margin:16px 0;text-align:center}
+.note{color:#555;font-size:14px;text-align:right}
+.note.excluded{color:#8a4b00}
+.sample{background:#fff;border:1px solid #ddd;border-radius:8px;padding:16px;margin:16px 0}
+.chips .chip{display:inline-block;background:#eef3f8;border-radius:999px;padding:2px 12px;margin:2px}
+.balance{border-radius:6px;padding:6px 12px}
+.balance.ok{background:#e3f2e1}.balance.bad{background:#fbd9d9}.balance.na{background:#eee;color:#555}
+.warnings{color:#8a4b00;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:1px solid #ddd;padding:5px 9px;text-align:right}
+thead th{background:#eef3f8}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.warn td,tr.warn th{background:#fdf3d7}
+tr.bad td,tr.bad th{background:#fbd9d9}
+tr.na td,tr.na th{background:#f0f0f0;color:#666}
+tr.info td,tr.info th{background:#f4f8fc}
+.legend span{display:inline-block;border-radius:4px;padding:0 10px;margin:2px;border:1px solid #ccc}
+.legend .ok{background:#fff}.legend .warn{background:#fdf3d7}
+.legend .bad{background:#fbd9d9}.legend .na{background:#f0f0f0}
+</style>
+</head>
+<body>
+<main>
+<h1>Prototype report — irrigation water quality assessment</h1>
+<div class="disclaimer">
+<p><b>This is a prototype with synthetic samples, not integrated into Djemi's product, and contains no real well data.</b>The classifications follow the definitions approved by Djemi on 2026-12-24; they are per-indicator use restrictions, not an overall suitability verdict, because actual suitability depends on the crop, soil and management (leaching, drainage and irrigation method).</p>
+<p>The Doneen chart here uses the approved simplification (PI thresholds 25/75), not the original chart with its curves; total cation concentration is a display axis only and does not enter the verdict. PI values above 100% are possible in alkaline waters. Unavailable or out-of-range points are not plotted or clamped to the edge, but are listed under each chart.</p>
+</div>
+
+<h2>Charts</h2>
+<div class="chart"><svg data-chart="ussl" viewBox="0 0 720 444" width="100%" role="img" aria-label="USSL chart — salinity and sodium" style="max-width:720px;height:auto;background:#ffffff;font-family:sans-serif">
+<text x="360.0" y="24" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">USSL chart — salinity and sodium</text>
+<text x="360.0" y="43" text-anchor="middle" font-size="12" fill="#555555">EC boundaries 0.25/0.75/2.25 dS/m and SAR 10/18/26 (approved 2026-12-24)</text>
+<rect x="72.0" y="282.9" width="124.2" height="103.1" fill="#e3f2e1" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="134.1" y="338.4" text-anchor="middle" font-size="12" fill="#666666">C1S1</text>
+<rect x="72.0" y="200.4" width="124.2" height="82.5" fill="#fdf3d7" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="134.1" y="245.6" text-anchor="middle" font-size="12" fill="#666666">C1S2</text>
+<rect x="72.0" y="117.9" width="124.2" height="82.5" fill="#fde8d2" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="134.1" y="163.1" text-anchor="middle" font-size="12" fill="#666666">C1S3</text>
+<rect x="72.0" y="56.0" width="124.2" height="61.9" fill="#fbd9d9" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="134.1" y="90.9" text-anchor="middle" font-size="12" fill="#666666">C1S4</text>
+<rect x="196.2" y="282.9" width="148.9" height="103.1" fill="#fdf3d7" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="270.6" y="338.4" text-anchor="middle" font-size="12" fill="#666666">C2S1</text>
+<rect x="196.2" y="200.4" width="148.9" height="82.5" fill="#fde8d2" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="270.6" y="245.6" text-anchor="middle" font-size="12" fill="#666666">C2S2</text>
+<rect x="196.2" y="117.9" width="148.9" height="82.5" fill="#fbd9d9" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="270.6" y="163.1" text-anchor="middle" font-size="12" fill="#666666">C2S3</text>
+<rect x="196.2" y="56.0" width="148.9" height="61.9" fill="#f5c6c6" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="270.6" y="90.9" text-anchor="middle" font-size="12" fill="#666666">C2S4</text>
+<rect x="345.0" y="282.9" width="148.9" height="103.1" fill="#fde8d2" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="419.5" y="338.4" text-anchor="middle" font-size="12" fill="#666666">C3S1</text>
+<rect x="345.0" y="200.4" width="148.9" height="82.5" fill="#fbd9d9" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="419.5" y="245.6" text-anchor="middle" font-size="12" fill="#666666">C3S2</text>
+<rect x="345.0" y="117.9" width="148.9" height="82.5" fill="#f5c6c6" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="419.5" y="163.1" text-anchor="middle" font-size="12" fill="#666666">C3S3</text>
+<rect x="345.0" y="56.0" width="148.9" height="61.9" fill="#f5c6c6" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="419.5" y="90.9" text-anchor="middle" font-size="12" fill="#666666">C3S4</text>
+<rect x="493.9" y="282.9" width="202.1" height="103.1" fill="#fbd9d9" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="594.9" y="338.4" text-anchor="middle" font-size="12" fill="#666666">C4S1</text>
+<rect x="493.9" y="200.4" width="202.1" height="82.5" fill="#f5c6c6" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="594.9" y="245.6" text-anchor="middle" font-size="12" fill="#666666">C4S2</text>
+<rect x="493.9" y="117.9" width="202.1" height="82.5" fill="#f5c6c6" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="594.9" y="163.1" text-anchor="middle" font-size="12" fill="#666666">C4S3</text>
+<rect x="493.9" y="56.0" width="202.1" height="61.9" fill="#f5c6c6" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="594.9" y="90.9" text-anchor="middle" font-size="12" fill="#666666">C4S4</text>
+<line x1="72.0" y1="56" x2="72.0" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="72.0" y="403" text-anchor="middle" font-size="11" fill="#333333">0.1</text>
+<line x1="196.2" y1="56" x2="196.2" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="196.2" y="403" text-anchor="middle" font-size="11" fill="#333333">0.25</text>
+<line x1="290.1" y1="56" x2="290.1" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="290.1" y="403" text-anchor="middle" font-size="11" fill="#333333">0.5</text>
+<line x1="345.0" y1="56" x2="345.0" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="345.0" y="403" text-anchor="middle" font-size="11" fill="#333333">0.75</text>
+<line x1="384.0" y1="56" x2="384.0" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="384.0" y="403" text-anchor="middle" font-size="11" fill="#333333">1</text>
+<line x1="493.9" y1="56" x2="493.9" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="493.9" y="403" text-anchor="middle" font-size="11" fill="#333333">2.25</text>
+<line x1="602.1" y1="56" x2="602.1" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="602.1" y="403" text-anchor="middle" font-size="11" fill="#333333">5</text>
+<line x1="696.0" y1="56" x2="696.0" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="696.0" y="403" text-anchor="middle" font-size="11" fill="#333333">10</text>
+<line x1="72" y1="386.0" x2="696" y2="386.0" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="390.0" text-anchor="end" font-size="11" fill="#333333">0</text>
+<line x1="72" y1="282.9" x2="696" y2="282.9" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="286.9" text-anchor="end" font-size="11" fill="#333333">10</text>
+<line x1="72" y1="200.4" x2="696" y2="200.4" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="204.4" text-anchor="end" font-size="11" fill="#333333">18</text>
+<line x1="72" y1="117.9" x2="696" y2="117.9" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="121.9" text-anchor="end" font-size="11" fill="#333333">26</text>
+<line x1="72" y1="56.0" x2="696" y2="56.0" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="60.0" text-anchor="end" font-size="11" fill="#333333">32</text>
+<rect x="72" y="56" width="624" height="330" fill="none" stroke="#888888" stroke-width="1"/>
+<text x="384.0" y="426" text-anchor="middle" font-size="13" fill="#1a1a1a">EC (dS/m) — logarithmic scale</text>
+<text x="18" y="221.0" text-anchor="middle" font-size="13" fill="#1a1a1a" transform="rotate(-90 18 221.0)">SAR</text>
+<circle cx="275.8" cy="377.6" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S01/S09</title></circle>
+<text x="283.8" y="370.6" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S01/S09</text>
+<circle cx="353.8" cy="369.2" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S02</title></circle>
+<text x="361.8" y="362.2" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S02</text>
+<circle cx="549.8" cy="349.1" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S03</title></circle>
+<text x="557.8" y="342.1" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S03</text>
+<circle cx="369.7" cy="288.2" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S04</title></circle>
+<text x="377.7" y="281.2" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S04</text>
+<circle cx="369.7" cy="372.3" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S05</title></circle>
+<text x="377.7" y="365.3" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S05</text>
+<circle cx="335.7" cy="374.3" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S06</title></circle>
+<text x="343.7" y="367.3" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S06</text>
+<circle cx="384.0" cy="360.7" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S07</title></circle>
+<text x="392.0" y="353.7" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S07</text>
+<circle cx="353.8" cy="378.7" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S08</title></circle>
+<text x="361.8" y="371.7" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S08</text>
+<circle cx="447.7" cy="374.1" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S10</title></circle>
+<text x="455.7" y="367.1" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S10</text>
+<circle cx="463.6" cy="93.4" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S11</title></circle>
+<text x="471.6" y="86.4" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S11</text>
+<circle cx="126.9" cy="381.6" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S12</title></circle>
+<text x="134.9" y="374.6" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S12</text>
+</svg><p class="note">All samples are plotted in this chart.</p></div>
+<div class="chart"><svg data-chart="wilcox" viewBox="0 0 720 444" width="100%" role="img" aria-label="Wilcox chart — EC against Na%" style="max-width:720px;height:auto;background:#ffffff;font-family:sans-serif">
+<text x="360.0" y="24" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">Wilcox chart — EC against Na%</text>
+<text x="360.0" y="43" text-anchor="middle" font-size="12" fill="#555555">Na% = (Na+K)/(Ca+Mg+Na+K)×100 with classes 20/40/60/80 (approved 2026-12-24)</text>
+<rect x="72.0" y="320.0" width="624.0" height="66.0" fill="#e3f2e1" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="384.0" y="357.0" text-anchor="middle" font-size="12" fill="#666666">Excellent &lt;20</text>
+<rect x="72.0" y="254.0" width="624.0" height="66.0" fill="#fdf3d7" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="384.0" y="291.0" text-anchor="middle" font-size="12" fill="#666666">Good 20–40</text>
+<rect x="72.0" y="188.0" width="624.0" height="66.0" fill="#fde8d2" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="384.0" y="225.0" text-anchor="middle" font-size="12" fill="#666666">Permissible 40–60</text>
+<rect x="72.0" y="122.0" width="624.0" height="66.0" fill="#fbd9d9" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="384.0" y="159.0" text-anchor="middle" font-size="12" fill="#666666">Doubtful 60–80</text>
+<rect x="72.0" y="56.0" width="624.0" height="66.0" fill="#f5c6c6" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="384.0" y="93.0" text-anchor="middle" font-size="12" fill="#666666">Unsuitable &gt;80</text>
+<line x1="72.0" y1="56" x2="72.0" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="72.0" y="403" text-anchor="middle" font-size="11" fill="#333333">0.1</text>
+<line x1="196.2" y1="56" x2="196.2" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="196.2" y="403" text-anchor="middle" font-size="11" fill="#333333">0.25</text>
+<line x1="290.1" y1="56" x2="290.1" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="290.1" y="403" text-anchor="middle" font-size="11" fill="#333333">0.5</text>
+<line x1="345.0" y1="56" x2="345.0" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="345.0" y="403" text-anchor="middle" font-size="11" fill="#333333">0.75</text>
+<line x1="384.0" y1="56" x2="384.0" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="384.0" y="403" text-anchor="middle" font-size="11" fill="#333333">1</text>
+<line x1="493.9" y1="56" x2="493.9" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="493.9" y="403" text-anchor="middle" font-size="11" fill="#333333">2.25</text>
+<line x1="602.1" y1="56" x2="602.1" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="602.1" y="403" text-anchor="middle" font-size="11" fill="#333333">5</text>
+<line x1="696.0" y1="56" x2="696.0" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="696.0" y="403" text-anchor="middle" font-size="11" fill="#333333">10</text>
+<line x1="72" y1="386.0" x2="696" y2="386.0" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="390.0" text-anchor="end" font-size="11" fill="#333333">0</text>
+<line x1="72" y1="320.0" x2="696" y2="320.0" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="324.0" text-anchor="end" font-size="11" fill="#333333">20</text>
+<line x1="72" y1="254.0" x2="696" y2="254.0" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="258.0" text-anchor="end" font-size="11" fill="#333333">40</text>
+<line x1="72" y1="188.0" x2="696" y2="188.0" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="192.0" text-anchor="end" font-size="11" fill="#333333">60</text>
+<line x1="72" y1="122.0" x2="696" y2="122.0" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="126.0" text-anchor="end" font-size="11" fill="#333333">80</text>
+<line x1="72" y1="56.0" x2="696" y2="56.0" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="60.0" text-anchor="end" font-size="11" fill="#333333">100</text>
+<rect x="72" y="56" width="624" height="330" fill="none" stroke="#888888" stroke-width="1"/>
+<text x="384.0" y="426" text-anchor="middle" font-size="13" fill="#1a1a1a">EC (dS/m) — logarithmic scale</text>
+<text x="18" y="221.0" text-anchor="middle" font-size="13" fill="#1a1a1a" transform="rotate(-90 18 221.0)">Na% (%)</text>
+<circle cx="275.8" cy="297.5" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S01/S09</title></circle>
+<text x="283.8" y="290.5" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S01/S09</text>
+<circle cx="353.8" cy="250.1" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S02</title></circle>
+<text x="361.8" y="243.1" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S02</text>
+<circle cx="549.8" cy="237.3" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S03</title></circle>
+<text x="557.8" y="230.3" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S03</text>
+<circle cx="369.7" cy="94.3" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S04</title></circle>
+<text x="377.7" y="87.3" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S04</text>
+<circle cx="369.7" cy="281.0" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S05</title></circle>
+<text x="377.7" y="274.0" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S05</text>
+<circle cx="335.7" cy="282.5" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S06</title></circle>
+<text x="343.7" y="275.5" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S06</text>
+<circle cx="384.0" cy="218.3" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S07</title></circle>
+<text x="392.0" y="211.3" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S07</text>
+<circle cx="353.8" cy="314.8" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S08</title></circle>
+<text x="361.8" y="307.8" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S08</text>
+<circle cx="447.7" cy="300.4" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S10</title></circle>
+<text x="455.7" y="293.4" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S10</text>
+<circle cx="463.6" cy="64.7" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S11</title></circle>
+<text x="471.6" y="57.7" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S11</text>
+<circle cx="126.9" cy="300.4" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S12</title></circle>
+<text x="134.9" y="293.4" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S12</text>
+</svg><p class="note">All samples are plotted in this chart.</p></div>
+<div class="chart"><svg data-chart="doneen" viewBox="0 0 720 444" width="100%" role="img" aria-label="Doneen chart (approved simplification) — total concentration against PI" style="max-width:720px;height:auto;background:#ffffff;font-family:sans-serif">
+<text x="360.0" y="24" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">Doneen chart (approved simplification) — total concentration against PI</text>
+<text x="360.0" y="43" text-anchor="middle" font-size="12" fill="#555555">PI thresholds 25/75 only; this is not the original Doneen chart with its curves, and total concentration is for display, not for the verdict</text>
+<rect x="72.0" y="322.5" width="624.0" height="63.5" fill="#fbd9d9" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="384.0" y="358.3" text-anchor="middle" font-size="12" fill="#666666">Class III — unsuitable (PI&lt;25)</text>
+<rect x="72.0" y="195.6" width="624.0" height="126.9" fill="#fdf3d7" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="384.0" y="263.1" text-anchor="middle" font-size="12" fill="#666666">Class II — good to marginal (PI 25–75)</text>
+<rect x="72.0" y="56.0" width="624.0" height="139.6" fill="#e3f2e1" stroke="#c9c9c9" stroke-width="0.7"/>
+<text x="384.0" y="129.8" text-anchor="middle" font-size="12" fill="#666666">Class I — suitable (PI&gt;75)</text>
+<line x1="72.0" y1="56" x2="72.0" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="72.0" y="403" text-anchor="middle" font-size="11" fill="#333333">0</text>
+<line x1="228.0" y1="56" x2="228.0" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="228.0" y="403" text-anchor="middle" font-size="11" fill="#333333">5</text>
+<line x1="384.0" y1="56" x2="384.0" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="384.0" y="403" text-anchor="middle" font-size="11" fill="#333333">10</text>
+<line x1="540.0" y1="56" x2="540.0" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="540.0" y="403" text-anchor="middle" font-size="11" fill="#333333">15</text>
+<line x1="696.0" y1="56" x2="696.0" y2="386" stroke="#dddddd" stroke-width="0.6"/>
+<text x="696.0" y="403" text-anchor="middle" font-size="11" fill="#333333">20</text>
+<line x1="72" y1="386.0" x2="696" y2="386.0" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="390.0" text-anchor="end" font-size="11" fill="#333333">0</text>
+<line x1="72" y1="322.5" x2="696" y2="322.5" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="326.5" text-anchor="end" font-size="11" fill="#333333">25</text>
+<line x1="72" y1="259.1" x2="696" y2="259.1" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="263.1" text-anchor="end" font-size="11" fill="#333333">50</text>
+<line x1="72" y1="195.6" x2="696" y2="195.6" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="199.6" text-anchor="end" font-size="11" fill="#333333">75</text>
+<line x1="72" y1="132.2" x2="696" y2="132.2" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="136.2" text-anchor="end" font-size="11" fill="#333333">100</text>
+<line x1="72" y1="56.0" x2="696" y2="56.0" stroke="#dddddd" stroke-width="0.6"/>
+<text x="65" y="60.0" text-anchor="end" font-size="11" fill="#333333">130</text>
+<rect x="72" y="56" width="624" height="330" fill="none" stroke="#888888" stroke-width="1"/>
+<text x="384.0" y="426" text-anchor="middle" font-size="13" fill="#1a1a1a">Total cation concentration Ca+Mg+Na+K (meq/L)</text>
+<text x="18" y="221.0" text-anchor="middle" font-size="13" fill="#1a1a1a" transform="rotate(-90 18 221.0)">PI (%)</text>
+<circle cx="199.9" cy="232.8" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S01/S09</title></circle>
+<text x="207.9" y="225.8" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S01/S09</text>
+<circle cx="231.1" cy="212.7" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S02</title></circle>
+<text x="239.1" y="205.7" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S02</text>
+<circle cx="639.8" cy="248.8" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S03</title></circle>
+<text x="631.8" y="241.8" text-anchor="end" font-size="11.5" font-weight="bold" fill="#14406b">S03</text>
+<circle cx="287.3" cy="78.6" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S04</title></circle>
+<text x="295.3" y="71.6" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S04</text>
+<circle cx="277.9" cy="240.3" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S05</title></circle>
+<text x="285.9" y="233.3" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S05</text>
+<circle cx="231.1" cy="229.6" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S06</title></circle>
+<text x="239.1" y="222.6" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S06</text>
+<circle cx="262.3" cy="216.8" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S07</title></circle>
+<text x="270.3" y="209.8" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S07</text>
+<circle cx="231.1" cy="263.4" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S08</title></circle>
+<text x="239.1" y="256.4" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S08</text>
+<circle cx="324.7" cy="290.8" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S10</title></circle>
+<text x="332.7" y="283.8" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S10</text>
+<circle cx="427.7" cy="71.5" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S11</title></circle>
+<text x="435.7" y="64.5" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S11</text>
+<circle cx="114.1" cy="132.1" r="5" fill="#14406b" stroke="#ffffff" stroke-width="1.4"><title>S12</title></circle>
+<text x="122.1" y="125.1" text-anchor="start" font-size="11.5" font-weight="bold" fill="#14406b">S12</text>
+</svg><p class="note">All samples are plotted in this chart.</p></div>
+
+<h2>Sample results</h2>
+<p class="legend">Row highlighting:<span class="ok">No restriction / suitable</span>
+<span class="warn">Restriction, borderline or marginal</span>
+<span class="bad">Exceeds limits / unsuitable</span>
+<span class="na">Unavailable</span>— and sulfate has no FAO suitability threshold, so only its usual range is shown.</p>
+<section class="sample">
+<h3>S01 — Good, balanced water</h3>
+<p class="chips"><span class="chip">USSL class:<b>C2S1</b></span><span class="chip">FAO infiltration constraint:<b>Slight to moderate infiltration restriction (FAO, SAR with EC)</b></span></p>
+<p class="balance ok">Ionic balance: error 0.001% (acceptable) — within ±5% using 100×(cations−anions)/(cations+anions).</p>
+
+<table>
+<thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Approved classification</th></tr></thead>
+<tbody>
+<tr class="ok"><th scope="row">Na⁺ Sodium</th><td class="num">1</td><td>meq/L</td><td>No restriction for sprinkler irrigation (FAO)</td></tr>
+<tr class="ok"><th scope="row">SAR Sodium adsorption ratio</th><td class="num">0.816</td><td>(meq/L)^0.5</td><td>No restriction on use (FAO) — sodium toxicity, surface irrigation</td></tr>
+<tr class="ok"><th scope="row">Na% / SSP</th><td class="num">26.829</td><td>%</td><td>Good (Wilcox)</td></tr>
+<tr class="ok"><th scope="row">RSC Residual sodium carbonate</th><td class="num">-1</td><td>meq/L</td><td>Safe (Eaton)</td></tr>
+<tr class="ok"><th scope="row">Kelly&#x27;s Ratio</th><td class="num">0.333</td><td>—</td><td>Suitable (Kelly)</td></tr>
+<tr class="warn"><th scope="row">PI Permeability index</th><td class="num">60.355</td><td>%</td><td>Class II — good to marginal (Doneen, simplification)</td></tr>
+<tr class="ok"><th scope="row">MH Magnesium hazard</th><td class="num">33.333</td><td>%</td><td>suitable (Szabolcs &amp; Darab / Paliwal)</td></tr>
+<tr class="ok"><th scope="row">PS Potential salinity</th><td class="num">1.55</td><td>meq/L</td><td>Excellent to good (Doneen)</td></tr>
+<tr class="ok"><th scope="row">EC Electrical conductivity</th><td class="num">0.45</td><td>dS/m</td><td>No restriction on use (FAO) — salinity</td></tr>
+<tr class="ok"><th scope="row">TDS Total dissolved solids</th><td class="num">288 (estimated from EC)</td><td>mg/L</td><td>No restriction on use (FAO) — salinity</td></tr>
+<tr class="ok"><th scope="row">Cl⁻ Chloride</th><td class="num">1</td><td>meq/L</td><td>No restriction on use (FAO) — chloride toxicity, surface irrigation (sprinkler threshold: 3)</td></tr>
+<tr class="warn"><th scope="row">HCO₃⁻ Bicarbonate</th><td class="num">2</td><td>meq/L</td><td>slight to moderate restriction (FAO) — overhead sprinkler only, per FAO</td></tr>
+<tr class="info"><th scope="row">SO₄²⁻ Sulfate</th><td class="num">1.1</td><td>meq/L</td><td>Within the usual range in irrigation water, 0–20 meq/L (FAO Table 2) — not a suitability verdict</td></tr>
+<tr class="ok"><th scope="row">Boron</th><td class="num">0.3</td><td>mg/L</td><td>No restriction on use (FAO) — boron toxicity (varies by crop)</td></tr>
+</tbody>
+</table>
+</section>
+<section class="sample">
+<h3>S02 — Manual-check sample in the README</h3>
+<p class="chips"><span class="chip">USSL class:<b>C3S1</b></span><span class="chip">FAO infiltration constraint:<b>No infiltration restriction (FAO, SAR with EC)</b></span></p>
+<p class="balance ok">Ionic balance: error 0.001% (acceptable) — within ±5% using 100×(cations−anions)/(cations+anions).</p>
+
+<table>
+<thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Approved classification</th></tr></thead>
+<tbody>
+<tr class="ok"><th scope="row">Na⁺ Sodium</th><td class="num">2</td><td>meq/L</td><td>No restriction for sprinkler irrigation (FAO)</td></tr>
+<tr class="ok"><th scope="row">SAR Sodium adsorption ratio</th><td class="num">1.633</td><td>(meq/L)^0.5</td><td>No restriction on use (FAO) — sodium toxicity, surface irrigation</td></tr>
+<tr class="warn"><th scope="row">Na% / SSP</th><td class="num">41.176</td><td>%</td><td>Permissible (Wilcox)</td></tr>
+<tr class="ok"><th scope="row">RSC Residual sodium carbonate</th><td class="num">-1</td><td>meq/L</td><td>Safe (Eaton)</td></tr>
+<tr class="ok"><th scope="row">Kelly&#x27;s Ratio</th><td class="num">0.667</td><td>—</td><td>Suitable (Kelly)</td></tr>
+<tr class="warn"><th scope="row">PI Permeability index</th><td class="num">68.284</td><td>%</td><td>Class II — good to marginal (Doneen, simplification)</td></tr>
+<tr class="ok"><th scope="row">MH Magnesium hazard</th><td class="num">33.333</td><td>%</td><td>suitable (Szabolcs &amp; Darab / Paliwal)</td></tr>
+<tr class="ok"><th scope="row">PS Potential salinity</th><td class="num">2.55</td><td>meq/L</td><td>Excellent to good (Doneen)</td></tr>
+<tr class="warn"><th scope="row">EC Electrical conductivity</th><td class="num">0.8</td><td>dS/m</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="warn"><th scope="row">TDS Total dissolved solids</th><td class="num">512 (estimated from EC)</td><td>mg/L</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="ok"><th scope="row">Cl⁻ Chloride</th><td class="num">2</td><td>meq/L</td><td>No restriction on use (FAO) — chloride toxicity, surface irrigation (sprinkler threshold: 3)</td></tr>
+<tr class="warn"><th scope="row">HCO₃⁻ Bicarbonate</th><td class="num">2</td><td>meq/L</td><td>slight to moderate restriction (FAO) — overhead sprinkler only, per FAO</td></tr>
+<tr class="info"><th scope="row">SO₄²⁻ Sulfate</th><td class="num">1.1</td><td>meq/L</td><td>Within the usual range in irrigation water, 0–20 meq/L (FAO Table 2) — not a suitability verdict</td></tr>
+<tr class="ok"><th scope="row">Boron</th><td class="num">0.5</td><td>mg/L</td><td>No restriction on use (FAO) — boron toxicity (varies by crop)</td></tr>
+</tbody>
+</table>
+</section>
+<section class="sample">
+<h3>S03 — Saline water</h3>
+<p class="chips"><span class="chip">USSL class:<b>C4S1</b></span><span class="chip">FAO infiltration constraint:<b>No infiltration restriction (FAO, SAR with EC)</b></span></p>
+<p class="balance ok">Ionic balance: error 0% (acceptable) — within ±5% using 100×(cations−anions)/(cations+anions).</p>
+
+<table>
+<thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Approved classification</th></tr></thead>
+<tbody>
+<tr class="warn"><th scope="row">Na⁺ Sodium</th><td class="num">8</td><td>meq/L</td><td>Sprinkler-irrigation restriction above 3 meq/L (FAO); for surface irrigation see SAR</td></tr>
+<tr class="warn"><th scope="row">SAR Sodium adsorption ratio</th><td class="num">3.578</td><td>(meq/L)^0.5</td><td>slight to moderate restriction (FAO) — sodium toxicity, surface irrigation</td></tr>
+<tr class="warn"><th scope="row">Na% / SSP</th><td class="num">45.055</td><td>%</td><td>Permissible (Wilcox)</td></tr>
+<tr class="ok"><th scope="row">RSC Residual sodium carbonate</th><td class="num">-7</td><td>meq/L</td><td>Safe (Eaton)</td></tr>
+<tr class="ok"><th scope="row">Kelly&#x27;s Ratio</th><td class="num">0.8</td><td>—</td><td>Suitable (Kelly)</td></tr>
+<tr class="warn"><th scope="row">PI Permeability index</th><td class="num">54.067</td><td>%</td><td>Class II — good to marginal (Doneen, simplification)</td></tr>
+<tr class="ok"><th scope="row">MH Magnesium hazard</th><td class="num">40</td><td>%</td><td>suitable (Szabolcs &amp; Darab / Paliwal)</td></tr>
+<tr class="bad"><th scope="row">PS Potential salinity</th><td class="num">13.6</td><td>meq/L</td><td>Injurious to unsatisfactory (Doneen)</td></tr>
+<tr class="bad"><th scope="row">EC Electrical conductivity</th><td class="num">3.4</td><td>dS/m</td><td>severe restriction (FAO) — salinity</td></tr>
+<tr class="bad"><th scope="row">TDS Total dissolved solids</th><td class="num">2400</td><td>mg/L</td><td>severe restriction (FAO) — salinity</td></tr>
+<tr class="bad"><th scope="row">Cl⁻ Chloride</th><td class="num">12</td><td>meq/L</td><td>severe restriction (FAO) — chloride toxicity, surface irrigation (sprinkler threshold: 3)</td></tr>
+<tr class="warn"><th scope="row">HCO₃⁻ Bicarbonate</th><td class="num">3</td><td>meq/L</td><td>slight to moderate restriction (FAO) — overhead sprinkler only, per FAO</td></tr>
+<tr class="info"><th scope="row">SO₄²⁻ Sulfate</th><td class="num">3.2</td><td>meq/L</td><td>Within the usual range in irrigation water, 0–20 meq/L (FAO Table 2) — not a suitability verdict</td></tr>
+<tr class="warn"><th scope="row">Boron</th><td class="num">1.2</td><td>mg/L</td><td>slight to moderate restriction (FAO) — boron toxicity (varies by crop)</td></tr>
+</tbody>
+</table>
+</section>
+<section class="sample">
+<h3>S04 — Sodic alkaline water, high RSC</h3>
+<p class="chips"><span class="chip">USSL class:<b>C3S1</b></span><span class="chip">FAO infiltration constraint:<b>Slight to moderate infiltration restriction (FAO, SAR with EC)</b></span></p>
+<p class="balance ok">Ionic balance: error 0.003% (acceptable) — within ±5% using 100×(cations−anions)/(cations+anions).</p>
+
+<table>
+<thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Approved classification</th></tr></thead>
+<tbody>
+<tr class="warn"><th scope="row">Na⁺ Sodium</th><td class="num">6</td><td>meq/L</td><td>Sprinkler-irrigation restriction above 3 meq/L (FAO); for surface irrigation see SAR</td></tr>
+<tr class="bad"><th scope="row">SAR Sodium adsorption ratio</th><td class="num">9.484</td><td>(meq/L)^0.5</td><td>severe restriction (FAO) — sodium toxicity, surface irrigation</td></tr>
+<tr class="bad"><th scope="row">Na% / SSP</th><td class="num">88.401</td><td>%</td><td>Unsuitable (Wilcox)</td></tr>
+<tr class="bad"><th scope="row">RSC Residual sodium carbonate</th><td class="num">4.7</td><td>meq/L</td><td>Unsuitable (Eaton)</td></tr>
+<tr class="bad"><th scope="row">Kelly&#x27;s Ratio</th><td class="num">7.496</td><td>—</td><td>Unsuitable (Kelly)</td></tr>
+<tr class="ok"><th scope="row">PI Permeability index</th><td class="num">121.111</td><td>%</td><td>Class I — suitable (Doneen, simplification)</td></tr>
+<tr class="ok"><th scope="row">MH Magnesium hazard</th><td class="num">37.532</td><td>%</td><td>suitable (Szabolcs &amp; Darab / Paliwal)</td></tr>
+<tr class="ok"><th scope="row">PS Potential salinity</th><td class="num">1.2</td><td>meq/L</td><td>Excellent to good (Doneen)</td></tr>
+<tr class="warn"><th scope="row">EC Electrical conductivity</th><td class="num">0.9</td><td>dS/m</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="warn"><th scope="row">TDS Total dissolved solids</th><td class="num">576 (estimated from EC)</td><td>mg/L</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="ok"><th scope="row">Cl⁻ Chloride</th><td class="num">1</td><td>meq/L</td><td>No restriction on use (FAO) — chloride toxicity, surface irrigation (sprinkler threshold: 3)</td></tr>
+<tr class="warn"><th scope="row">HCO₃⁻ Bicarbonate</th><td class="num">5</td><td>meq/L</td><td>slight to moderate restriction (FAO) — overhead sprinkler only, per FAO</td></tr>
+<tr class="info"><th scope="row">SO₄²⁻ Sulfate</th><td class="num">0.4</td><td>meq/L</td><td>Within the usual range in irrigation water, 0–20 meq/L (FAO Table 2) — not a suitability verdict</td></tr>
+<tr class="ok"><th scope="row">Boron</th><td class="num">0.4</td><td>mg/L</td><td>No restriction on use (FAO) — boron toxicity (varies by crop)</td></tr>
+</tbody>
+</table>
+</section>
+<section class="sample">
+<h3>S05 — boron Not measured</h3>
+<p class="chips"><span class="chip">USSL class:<b>C3S1</b></span><span class="chip">FAO infiltration constraint:<b>No infiltration restriction (FAO, SAR with EC)</b></span></p>
+<p class="balance ok">Ionic balance: error 0.003% (acceptable) — within ±5% using 100×(cations−anions)/(cations+anions).</p>
+<ul class="warnings"><li>Boron is not measured: the boron indicator is unavailable, not zero.</li></ul>
+<table>
+<thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Approved classification</th></tr></thead>
+<tbody>
+<tr class="ok"><th scope="row">Na⁺ Sodium</th><td class="num">2</td><td>meq/L</td><td>No restriction for sprinkler irrigation (FAO)</td></tr>
+<tr class="ok"><th scope="row">SAR Sodium adsorption ratio</th><td class="num">1.333</td><td>(meq/L)^0.5</td><td>No restriction on use (FAO) — sodium toxicity, surface irrigation</td></tr>
+<tr class="ok"><th scope="row">Na% / SSP</th><td class="num">31.816</td><td>%</td><td>Good (Wilcox)</td></tr>
+<tr class="ok"><th scope="row">RSC Residual sodium carbonate</th><td class="num">-1.5</td><td>meq/L</td><td>Safe (Eaton)</td></tr>
+<tr class="ok"><th scope="row">Kelly&#x27;s Ratio</th><td class="num">0.444</td><td>—</td><td>Suitable (Kelly)</td></tr>
+<tr class="warn"><th scope="row">PI Permeability index</th><td class="num">57.413</td><td>%</td><td>Class II — good to marginal (Doneen, simplification)</td></tr>
+<tr class="ok"><th scope="row">MH Magnesium hazard</th><td class="num">33.339</td><td>%</td><td>suitable (Szabolcs &amp; Darab / Paliwal)</td></tr>
+<tr class="ok"><th scope="row">PS Potential salinity</th><td class="num">2.8</td><td>meq/L</td><td>Excellent to good (Doneen)</td></tr>
+<tr class="warn"><th scope="row">EC Electrical conductivity</th><td class="num">0.9</td><td>dS/m</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="warn"><th scope="row">TDS Total dissolved solids</th><td class="num">576 (estimated from EC)</td><td>mg/L</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="ok"><th scope="row">Cl⁻ Chloride</th><td class="num">2</td><td>meq/L</td><td>No restriction on use (FAO) — chloride toxicity, surface irrigation (sprinkler threshold: 3)</td></tr>
+<tr class="warn"><th scope="row">HCO₃⁻ Bicarbonate</th><td class="num">3</td><td>meq/L</td><td>slight to moderate restriction (FAO) — overhead sprinkler only, per FAO</td></tr>
+<tr class="info"><th scope="row">SO₄²⁻ Sulfate</th><td class="num">1.6</td><td>meq/L</td><td>Within the usual range in irrigation water, 0–20 meq/L (FAO Table 2) — not a suitability verdict</td></tr>
+<tr class="na"><th scope="row">Boron</th><td class="num">Unavailable</td><td>mg/L</td><td>Unavailable</td></tr>
+</tbody>
+</table>
+</section>
+<section class="sample">
+<h3>S06 — CO3 not measured; EC and boron boundaries</h3>
+<p class="chips"><span class="chip">USSL class:<b>C2S1</b></span><span class="chip">FAO infiltration constraint:<b>Slight to moderate infiltration restriction (FAO, SAR with EC)</b></span></p>
+<p class="balance na">Ionic balance: not calculated — Balance is not calculated with missing major ions: co3</p>
+<ul class="warnings"><li>Missing ions (treated as unavailable, not zero): co3</li></ul>
+<table>
+<thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Approved classification</th></tr></thead>
+<tbody>
+<tr class="ok"><th scope="row">Na⁺ Sodium</th><td class="num">1.5</td><td>meq/L</td><td>No restriction for sprinkler irrigation (FAO)</td></tr>
+<tr class="ok"><th scope="row">SAR Sodium adsorption ratio</th><td class="num">1.134</td><td>(meq/L)^0.5</td><td>No restriction on use (FAO) — sodium toxicity, surface irrigation</td></tr>
+<tr class="ok"><th scope="row">Na% / SSP</th><td class="num">31.37</td><td>%</td><td>Good (Wilcox)</td></tr>
+<tr class="na"><th scope="row">RSC Residual sodium carbonate</th><td class="num">Unavailable</td><td>meq/L</td><td>Unavailable</td></tr>
+<tr class="ok"><th scope="row">Kelly&#x27;s Ratio</th><td class="num">0.429</td><td>—</td><td>Suitable (Kelly)</td></tr>
+<tr class="warn"><th scope="row">PI Permeability index</th><td class="num">61.621</td><td>%</td><td>Class II — good to marginal (Doneen, simplification)</td></tr>
+<tr class="ok"><th scope="row">MH Magnesium hazard</th><td class="num">28.571</td><td>%</td><td>suitable (Szabolcs &amp; Darab / Paliwal)</td></tr>
+<tr class="ok"><th scope="row">PS Potential salinity</th><td class="num">2.05</td><td>meq/L</td><td>Excellent to good (Doneen)</td></tr>
+<tr class="warn"><th scope="row">EC Electrical conductivity</th><td class="num">0.7</td><td>dS/m</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="ok"><th scope="row">TDS Total dissolved solids</th><td class="num">448 (estimated from EC)</td><td>mg/L</td><td>No restriction on use (FAO) — salinity</td></tr>
+<tr class="ok"><th scope="row">Cl⁻ Chloride</th><td class="num">1.5</td><td>meq/L</td><td>No restriction on use (FAO) — chloride toxicity, surface irrigation (sprinkler threshold: 3)</td></tr>
+<tr class="warn"><th scope="row">HCO₃⁻ Bicarbonate</th><td class="num">2.5</td><td>meq/L</td><td>slight to moderate restriction (FAO) — overhead sprinkler only, per FAO</td></tr>
+<tr class="info"><th scope="row">SO₄²⁻ Sulfate</th><td class="num">1.1</td><td>meq/L</td><td>Within the usual range in irrigation water, 0–20 meq/L (FAO Table 2) — not a suitability verdict</td></tr>
+<tr class="warn"><th scope="row">Boron</th><td class="num">0.7</td><td>mg/L</td><td>slight to moderate restriction (FAO) — boron toxicity (varies by crop)</td></tr>
+</tbody>
+</table>
+</section>
+<section class="sample">
+<h3>S07 — Chloride and TDS boundaries</h3>
+<p class="chips"><span class="chip">USSL class:<b>C3S1</b></span><span class="chip">FAO infiltration constraint:<b>No infiltration restriction (FAO, SAR with EC)</b></span></p>
+<p class="balance ok">Ionic balance: error 0.001% (acceptable) — within ±5% using 100×(cations−anions)/(cations+anions).</p>
+
+<table>
+<thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Approved classification</th></tr></thead>
+<tbody>
+<tr class="warn"><th scope="row">Na⁺ Sodium</th><td class="num">3</td><td>meq/L</td><td>Sprinkler-irrigation restriction above 3 meq/L (FAO); for surface irrigation see SAR</td></tr>
+<tr class="ok"><th scope="row">SAR Sodium adsorption ratio</th><td class="num">2.449</td><td>(meq/L)^0.5</td><td>No restriction on use (FAO) — sodium toxicity, surface irrigation</td></tr>
+<tr class="warn"><th scope="row">Na% / SSP</th><td class="num">50.82</td><td>%</td><td>Permissible (Wilcox)</td></tr>
+<tr class="ok"><th scope="row">RSC Residual sodium carbonate</th><td class="num">-2</td><td>meq/L</td><td>Safe (Eaton)</td></tr>
+<tr class="warn"><th scope="row">Kelly&#x27;s Ratio</th><td class="num">1</td><td>—</td><td>Borderline (=1)</td></tr>
+<tr class="warn"><th scope="row">PI Permeability index</th><td class="num">66.667</td><td>%</td><td>Class II — good to marginal (Doneen, simplification)</td></tr>
+<tr class="ok"><th scope="row">MH Magnesium hazard</th><td class="num">33.333</td><td>%</td><td>suitable (Szabolcs &amp; Darab / Paliwal)</td></tr>
+<tr class="warn"><th scope="row">PS Potential salinity</th><td class="num">4.55</td><td>meq/L</td><td>Good to injurious (Doneen)</td></tr>
+<tr class="warn"><th scope="row">EC Electrical conductivity</th><td class="num">1</td><td>dS/m</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="warn"><th scope="row">TDS Total dissolved solids</th><td class="num">450</td><td>mg/L</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="warn"><th scope="row">Cl⁻ Chloride</th><td class="num">4</td><td>meq/L</td><td>slight to moderate restriction (FAO) — chloride toxicity, surface irrigation (sprinkler threshold: 3)</td></tr>
+<tr class="ok"><th scope="row">HCO₃⁻ Bicarbonate</th><td class="num">1</td><td>meq/L</td><td>No restriction on use (FAO) — overhead sprinkler only, per FAO</td></tr>
+<tr class="info"><th scope="row">SO₄²⁻ Sulfate</th><td class="num">1.1</td><td>meq/L</td><td>Within the usual range in irrigation water, 0–20 meq/L (FAO Table 2) — not a suitability verdict</td></tr>
+<tr class="ok"><th scope="row">Boron</th><td class="num">0.69</td><td>mg/L</td><td>No restriction on use (FAO) — boron toxicity (varies by crop)</td></tr>
+</tbody>
+</table>
+</section>
+<section class="sample">
+<h3>S08 — High magnesium, MH</h3>
+<p class="chips"><span class="chip">USSL class:<b>C3S1</b></span><span class="chip">FAO infiltration constraint:<b>No infiltration restriction (FAO, SAR with EC)</b></span></p>
+<p class="balance ok">Ionic balance: error 0% (acceptable) — within ±5% using 100×(cations−anions)/(cations+anions).</p>
+
+<table>
+<thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Approved classification</th></tr></thead>
+<tbody>
+<tr class="ok"><th scope="row">Na⁺ Sodium</th><td class="num">1</td><td>meq/L</td><td>No restriction for sprinkler irrigation (FAO)</td></tr>
+<tr class="ok"><th scope="row">SAR Sodium adsorption ratio</th><td class="num">0.707</td><td>(meq/L)^0.5</td><td>No restriction on use (FAO) — sodium toxicity, surface irrigation</td></tr>
+<tr class="ok"><th scope="row">Na% / SSP</th><td class="num">21.569</td><td>%</td><td>Good (Wilcox)</td></tr>
+<tr class="ok"><th scope="row">RSC Residual sodium carbonate</th><td class="num">-2</td><td>meq/L</td><td>Safe (Eaton)</td></tr>
+<tr class="ok"><th scope="row">Kelly&#x27;s Ratio</th><td class="num">0.25</td><td>—</td><td>Suitable (Kelly)</td></tr>
+<tr class="warn"><th scope="row">PI Permeability index</th><td class="num">48.285</td><td>%</td><td>Class II — good to marginal (Doneen, simplification)</td></tr>
+<tr class="bad"><th scope="row">MH Magnesium hazard</th><td class="num">80.002</td><td>%</td><td>harmful/Unsuitable (Szabolcs &amp; Darab / Paliwal)</td></tr>
+<tr class="ok"><th scope="row">PS Potential salinity</th><td class="num">2.55</td><td>meq/L</td><td>Excellent to good (Doneen)</td></tr>
+<tr class="warn"><th scope="row">EC Electrical conductivity</th><td class="num">0.8</td><td>dS/m</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="warn"><th scope="row">TDS Total dissolved solids</th><td class="num">512 (estimated from EC)</td><td>mg/L</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="ok"><th scope="row">Cl⁻ Chloride</th><td class="num">2</td><td>meq/L</td><td>No restriction on use (FAO) — chloride toxicity, surface irrigation (sprinkler threshold: 3)</td></tr>
+<tr class="warn"><th scope="row">HCO₃⁻ Bicarbonate</th><td class="num">2</td><td>meq/L</td><td>slight to moderate restriction (FAO) — overhead sprinkler only, per FAO</td></tr>
+<tr class="info"><th scope="row">SO₄²⁻ Sulfate</th><td class="num">1.1</td><td>meq/L</td><td>Within the usual range in irrigation water, 0–20 meq/L (FAO Table 2) — not a suitability verdict</td></tr>
+<tr class="ok"><th scope="row">Boron</th><td class="num">0.2</td><td>mg/L</td><td>No restriction on use (FAO) — boron toxicity (varies by crop)</td></tr>
+</tbody>
+</table>
+</section>
+<section class="sample">
+<h3>S09 — High boron</h3>
+<p class="chips"><span class="chip">USSL class:<b>C2S1</b></span><span class="chip">FAO infiltration constraint:<b>Slight to moderate infiltration restriction (FAO, SAR with EC)</b></span></p>
+<p class="balance ok">Ionic balance: error 0.001% (acceptable) — within ±5% using 100×(cations−anions)/(cations+anions).</p>
+
+<table>
+<thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Approved classification</th></tr></thead>
+<tbody>
+<tr class="ok"><th scope="row">Na⁺ Sodium</th><td class="num">1</td><td>meq/L</td><td>No restriction for sprinkler irrigation (FAO)</td></tr>
+<tr class="ok"><th scope="row">SAR Sodium adsorption ratio</th><td class="num">0.816</td><td>(meq/L)^0.5</td><td>No restriction on use (FAO) — sodium toxicity, surface irrigation</td></tr>
+<tr class="ok"><th scope="row">Na% / SSP</th><td class="num">26.829</td><td>%</td><td>Good (Wilcox)</td></tr>
+<tr class="ok"><th scope="row">RSC Residual sodium carbonate</th><td class="num">-1</td><td>meq/L</td><td>Safe (Eaton)</td></tr>
+<tr class="ok"><th scope="row">Kelly&#x27;s Ratio</th><td class="num">0.333</td><td>—</td><td>Suitable (Kelly)</td></tr>
+<tr class="warn"><th scope="row">PI Permeability index</th><td class="num">60.355</td><td>%</td><td>Class II — good to marginal (Doneen, simplification)</td></tr>
+<tr class="ok"><th scope="row">MH Magnesium hazard</th><td class="num">33.333</td><td>%</td><td>suitable (Szabolcs &amp; Darab / Paliwal)</td></tr>
+<tr class="ok"><th scope="row">PS Potential salinity</th><td class="num">1.55</td><td>meq/L</td><td>Excellent to good (Doneen)</td></tr>
+<tr class="ok"><th scope="row">EC Electrical conductivity</th><td class="num">0.45</td><td>dS/m</td><td>No restriction on use (FAO) — salinity</td></tr>
+<tr class="ok"><th scope="row">TDS Total dissolved solids</th><td class="num">288 (estimated from EC)</td><td>mg/L</td><td>No restriction on use (FAO) — salinity</td></tr>
+<tr class="ok"><th scope="row">Cl⁻ Chloride</th><td class="num">1</td><td>meq/L</td><td>No restriction on use (FAO) — chloride toxicity, surface irrigation (sprinkler threshold: 3)</td></tr>
+<tr class="warn"><th scope="row">HCO₃⁻ Bicarbonate</th><td class="num">2</td><td>meq/L</td><td>slight to moderate restriction (FAO) — overhead sprinkler only, per FAO</td></tr>
+<tr class="info"><th scope="row">SO₄²⁻ Sulfate</th><td class="num">1.1</td><td>meq/L</td><td>Within the usual range in irrigation water, 0–20 meq/L (FAO Table 2) — not a suitability verdict</td></tr>
+<tr class="bad"><th scope="row">Boron</th><td class="num">3.5</td><td>mg/L</td><td>severe restriction (FAO) — boron toxicity (varies by crop)</td></tr>
+</tbody>
+</table>
+</section>
+<section class="sample">
+<h3>S10 — Relatively high sulfate</h3>
+<p class="chips"><span class="chip">USSL class:<b>C3S1</b></span><span class="chip">FAO infiltration constraint:<b>No infiltration restriction (FAO, SAR with EC)</b></span></p>
+<p class="balance ok">Ionic balance: error 0% (acceptable) — within ±5% using 100×(cations−anions)/(cations+anions).</p>
+
+<table>
+<thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Approved classification</th></tr></thead>
+<tbody>
+<tr class="ok"><th scope="row">Na⁺ Sodium</th><td class="num">2</td><td>meq/L</td><td>No restriction for sprinkler irrigation (FAO)</td></tr>
+<tr class="ok"><th scope="row">SAR Sodium adsorption ratio</th><td class="num">1.155</td><td>(meq/L)^0.5</td><td>No restriction on use (FAO) — sodium toxicity, surface irrigation</td></tr>
+<tr class="ok"><th scope="row">Na% / SSP</th><td class="num">25.926</td><td>%</td><td>Good (Wilcox)</td></tr>
+<tr class="ok"><th scope="row">RSC Residual sodium carbonate</th><td class="num">-5</td><td>meq/L</td><td>Safe (Eaton)</td></tr>
+<tr class="ok"><th scope="row">Kelly&#x27;s Ratio</th><td class="num">0.333</td><td>—</td><td>Suitable (Kelly)</td></tr>
+<tr class="warn"><th scope="row">PI Permeability index</th><td class="num">37.5</td><td>%</td><td>Class II — good to marginal (Doneen, simplification)</td></tr>
+<tr class="ok"><th scope="row">MH Magnesium hazard</th><td class="num">33.333</td><td>%</td><td>suitable (Szabolcs &amp; Darab / Paliwal)</td></tr>
+<tr class="warn"><th scope="row">PS Potential salinity</th><td class="num">4.05</td><td>meq/L</td><td>Good to injurious (Doneen)</td></tr>
+<tr class="warn"><th scope="row">EC Electrical conductivity</th><td class="num">1.6</td><td>dS/m</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="warn"><th scope="row">TDS Total dissolved solids</th><td class="num">1024 (estimated from EC)</td><td>mg/L</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="ok"><th scope="row">Cl⁻ Chloride</th><td class="num">1</td><td>meq/L</td><td>No restriction on use (FAO) — chloride toxicity, surface irrigation (sprinkler threshold: 3)</td></tr>
+<tr class="ok"><th scope="row">HCO₃⁻ Bicarbonate</th><td class="num">1</td><td>meq/L</td><td>No restriction on use (FAO) — overhead sprinkler only, per FAO</td></tr>
+<tr class="info"><th scope="row">SO₄²⁻ Sulfate</th><td class="num">6.1</td><td>meq/L</td><td>Within the usual range in irrigation water, 0–20 meq/L (FAO Table 2) — not a suitability verdict</td></tr>
+<tr class="ok"><th scope="row">Boron</th><td class="num">0.4</td><td>mg/L</td><td>No restriction on use (FAO) — boron toxicity (varies by crop)</td></tr>
+</tbody>
+</table>
+</section>
+<section class="sample">
+<h3>S11 — Severely sodic, high SAR</h3>
+<p class="chips"><span class="chip">USSL class:<b>C3S4</b></span><span class="chip">FAO infiltration constraint:<b>Severe infiltration restriction (FAO, SAR with EC)</b></span></p>
+<p class="balance ok">Ionic balance: error 0.002% (acceptable) — within ±5% using 100×(cations−anions)/(cations+anions).</p>
+
+<table>
+<thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Approved classification</th></tr></thead>
+<tbody>
+<tr class="warn"><th scope="row">Na⁺ Sodium</th><td class="num">11</td><td>meq/L</td><td>Sprinkler-irrigation restriction above 3 meq/L (FAO); for surface irrigation see SAR</td></tr>
+<tr class="bad"><th scope="row">SAR Sodium adsorption ratio</th><td class="num">28.378</td><td>(meq/L)^0.5</td><td>severe restriction (FAO) — sodium toxicity, surface irrigation</td></tr>
+<tr class="bad"><th scope="row">Na% / SSP</th><td class="num">97.364</td><td>%</td><td>Unsuitable (Wilcox)</td></tr>
+<tr class="bad"><th scope="row">RSC Residual sodium carbonate</th><td class="num">9.699</td><td>meq/L</td><td>Unsuitable (Eaton)</td></tr>
+<tr class="bad"><th scope="row">Kelly&#x27;s Ratio</th><td class="num">36.604</td><td>—</td><td>Unsuitable (Kelly)</td></tr>
+<tr class="ok"><th scope="row">PI Permeability index</th><td class="num">123.888</td><td>%</td><td>Class I — suitable (Doneen, simplification)</td></tr>
+<tr class="ok"><th scope="row">MH Magnesium hazard</th><td class="num">33.414</td><td>%</td><td>suitable (Szabolcs &amp; Darab / Paliwal)</td></tr>
+<tr class="ok"><th scope="row">PS Potential salinity</th><td class="num">1.2</td><td>meq/L</td><td>Excellent to good (Doneen)</td></tr>
+<tr class="warn"><th scope="row">EC Electrical conductivity</th><td class="num">1.8</td><td>dS/m</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="warn"><th scope="row">TDS Total dissolved solids</th><td class="num">1152 (estimated from EC)</td><td>mg/L</td><td>slight to moderate restriction (FAO) — salinity</td></tr>
+<tr class="ok"><th scope="row">Cl⁻ Chloride</th><td class="num">1</td><td>meq/L</td><td>No restriction on use (FAO) — chloride toxicity, surface irrigation (sprinkler threshold: 3)</td></tr>
+<tr class="bad"><th scope="row">HCO₃⁻ Bicarbonate</th><td class="num">9</td><td>meq/L</td><td>severe restriction (FAO) — overhead sprinkler only, per FAO</td></tr>
+<tr class="info"><th scope="row">SO₄²⁻ Sulfate</th><td class="num">0.4</td><td>meq/L</td><td>Within the usual range in irrigation water, 0–20 meq/L (FAO Table 2) — not a suitability verdict</td></tr>
+<tr class="warn"><th scope="row">Boron</th><td class="num">1</td><td>mg/L</td><td>slight to moderate restriction (FAO) — boron toxicity (varies by crop)</td></tr>
+</tbody>
+</table>
+</section>
+<section class="sample">
+<h3>S12 — Very dilute water, infiltration hazard</h3>
+<p class="chips"><span class="chip">USSL class:<b>C1S1</b></span><span class="chip">FAO infiltration constraint:<b>Severe infiltration restriction (FAO, SAR with EC)</b></span></p>
+<p class="balance ok">Ionic balance: error 0.006% (acceptable) — within ±5% using 100×(cations−anions)/(cations+anions).</p>
+
+<table>
+<thead><tr><th>Indicator</th><th>Value</th><th>Unit</th><th>Approved classification</th></tr></thead>
+<tbody>
+<tr class="ok"><th scope="row">Na⁺ Sodium</th><td class="num">0.3</td><td>meq/L</td><td>No restriction for sprinkler irrigation (FAO)</td></tr>
+<tr class="ok"><th scope="row">SAR Sodium adsorption ratio</th><td class="num">0.424</td><td>(meq/L)^0.5</td><td>No restriction on use (FAO) — sodium toxicity, surface irrigation</td></tr>
+<tr class="ok"><th scope="row">Na% / SSP</th><td class="num">25.944</td><td>%</td><td>Good (Wilcox)</td></tr>
+<tr class="ok"><th scope="row">RSC Residual sodium carbonate</th><td class="num">0</td><td>meq/L</td><td>Safe (Eaton)</td></tr>
+<tr class="ok"><th scope="row">Kelly&#x27;s Ratio</th><td class="num">0.3</td><td>—</td><td>Suitable (Kelly)</td></tr>
+<tr class="ok"><th scope="row">PI Permeability index</th><td class="num">100.015</td><td>%</td><td>Class I — suitable (Doneen, simplification)</td></tr>
+<tr class="ok"><th scope="row">MH Magnesium hazard</th><td class="num">40.008</td><td>%</td><td>suitable (Szabolcs &amp; Darab / Paliwal)</td></tr>
+<tr class="ok"><th scope="row">PS Potential salinity</th><td class="num">0.275</td><td>meq/L</td><td>Excellent to good (Doneen)</td></tr>
+<tr class="ok"><th scope="row">EC Electrical conductivity</th><td class="num">0.15</td><td>dS/m</td><td>No restriction on use (FAO) — salinity</td></tr>
+<tr class="ok"><th scope="row">TDS Total dissolved solids</th><td class="num">96 (estimated from EC)</td><td>mg/L</td><td>No restriction on use (FAO) — salinity</td></tr>
+<tr class="ok"><th scope="row">Cl⁻ Chloride</th><td class="num">0.2</td><td>meq/L</td><td>No restriction on use (FAO) — chloride toxicity, surface irrigation (sprinkler threshold: 3)</td></tr>
+<tr class="ok"><th scope="row">HCO₃⁻ Bicarbonate</th><td class="num">1</td><td>meq/L</td><td>No restriction on use (FAO) — overhead sprinkler only, per FAO</td></tr>
+<tr class="info"><th scope="row">SO₄²⁻ Sulfate</th><td class="num">0.15</td><td>meq/L</td><td>Within the usual range in irrigation water, 0–20 meq/L (FAO Table 2) — not a suitability verdict</td></tr>
+<tr class="ok"><th scope="row">Boron</th><td class="num">0.1</td><td>mg/L</td><td>No restriction on use (FAO) — boron toxicity (varies by crop)</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+</body>
+</html>
